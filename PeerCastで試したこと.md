@@ -2,11 +2,11 @@
 ```rb
 host = 'xxx.xxx.xxx.xxx'
 sock = TCPSocket.open(host, 7144)
-messsage = "\x70\x63\x70\x0a\x04\x00\x00\x00\x01\x00\x00\x00\x68\x65\x6c\x6f\x00\x00\x00\x80"
+messsage = "pcp\x0a\x04\x00\x00\x00\x01\x00\x00\x00helo\x00\x00\x00\x80" # pcp helo
 sock.write(messsage)
 response = sock.read
-pp response: response
-puts response
+pp response: response # pcp oleh
+# => "oleh\x01\x00\x00\x80sid\x00\x10\x00\x00\x00+K\x1Cg$1K\xFC\x99\x89o\xAE\xF4\xFD\xE8Q"
 response.start_with?("oleh") #=> true ハンドシェイク成功！ ポート開放されてる！
 sock.close
 ```
